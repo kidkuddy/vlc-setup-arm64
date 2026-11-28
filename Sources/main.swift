@@ -28,6 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         buildWindow()
         updatePasswordUI()
         NSApp.activate(ignoringOtherApps: true)
+        if let blocker = webPortBlocker() { alert("Port \(vlcWebPort) is in use", webPortBlockedMessage(blocker)) }
     }
 
     func windowWillClose(_ n: Notification) { if (n.object as? NSWindow) == window { NSApp.terminate(nil) } }
@@ -189,6 +190,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if let problem = Firewall.problem(vlcPath: vlc) {
             alert("Firewall Problem", problem + "\n\nPlease update your firewall settings and then run the helper again.")
             Firewall.openSettings()
+            return
+        }
+        // VLC is quit by now, so any listener on its web port belongs to another program.
+        if let blocker = webPortBlocker() {
+            alert("Port \(vlcWebPort) is in use", webPortBlockedMessage(blocker))
             return
         }
         alert("Setup Completed", "VLC is ready for remote control.")

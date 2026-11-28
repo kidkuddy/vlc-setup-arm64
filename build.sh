@@ -6,7 +6,7 @@ APP="build/Setup for VLC.app"
 FLAGS=(-swift-version 5 -target arm64-apple-macos13)
 
 mkdir -p build
-swiftc "${FLAGS[@]}" -Onone Sources/VLCRC.swift Tests/main.swift -o build/vlcrc_check
+swiftc "${FLAGS[@]}" -Onone Sources/VLCRC.swift Sources/Ports.swift Tests/main.swift -o build/vlcrc_check
 ./build/vlcrc_check
 
 rm -rf "$APP"

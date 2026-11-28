@@ -26,4 +26,9 @@ let template = "[main] # main program\nextraintf=http"
 let out3 = enableHTTPInterface(in: template, password: "vlcremote").components(separatedBy: "\n")
 assert(out3 == ["[main] # main program", "extraintf=http", vlcrcMarker, "http-password=vlcremote"], "\(out3)")
 
+// lsof -F pc output: VLC is ignored by the caller, other listeners are reported.
+let ls = parseListeners("p27800\ncnode\np20075\ncVLC\n")
+assert(ls.map(\.pid) == [27800, 20075] && ls.map(\.name) == ["node", "VLC"], "\(ls)")
+assert(parseListeners("").isEmpty)
+
 print("vlcrc check: ok")
